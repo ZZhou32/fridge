@@ -108,12 +108,13 @@ Owned by **the lab** (no individual owner).
 - Admins provide a preset list of tags; any member can add new tags while typing (type-ahead with "create new").
 - Items can have **multiple** tags. Both samples and reagents can be tagged.
 - Tags belong to a **group**: `experiment` or `general`. Samples must have at least one `experiment` tag.
+- Search and tag suggestions are case-insensitive ("hcr" finds "HCR"); tags keep their exact spelling.
 - Admins can rename and merge tags (so "qPCR liver" and "liver qPCR" can be combined).
 
 ### Using things up (v1)
 There is no usage tracking in v1 (decided; it comes later). People just:
-- edit `tube_count` when they take tubes, and
-- press **Remove** when something is finished or thrown out. Remove sets `status = removed`: it disappears from normal views but stays in history and can be found with a "show removed" filter.
+- edit `tube_count` when they take tubes (0 is allowed and shows as "0 left"; the item stays until someone presses Remove), and
+- press **Remove** when something is finished or thrown out. Remove sets `status = removed`: it disappears from normal views but stays in history and can be found with a "show removed" filter. A removed item can be **restored** by anyone who could have removed it.
 
 Only admins can **hard-delete** a record (for mistakes).
 
@@ -160,7 +161,7 @@ Every change is logged and visible on the item's page: create, field edits, move
 ## 8. Pages for v1
 
 1. **Sign in.** University-domain email only (method open, see §10).
-2. **Search (home page).** One search box over name, label on tube, owner, tags, vendor, catalog number, lot number, notes. Filters: samples/reagents, owner, tag, storage unit, lab tag of unit, stock flag (`low`/`out`), show removed. Each result shows: name, owner (samples), tags, tube count, label on tube, low/out flag, full location path. The "low/out" filter is how the lab sees what to reorder.
+2. **Search (home page).** One search box (case-insensitive, results in under 1 second with a few thousand items) over name, label on tube, owner, tags, vendor, catalog number, lot number, notes. Filters: samples/reagents, owner, tag, storage unit, lab tag of unit, stock flag (`low`/`out`), show removed. Each result shows: name, owner (samples), tags, tube count, label on tube, low/out flag, full location path. The "low/out" filter is how the lab sees what to reorder.
 3. **Item page.** All fields, location path, history, and actions allowed for the viewer (edit, move, change count, flag, remove).
 4. **Add item.** Choose sample or reagent; required fields first; optional fields collapsed. Fast on a phone. A "add another like this" button keeps location and tags.
 5. **Location picker** (used in add/move). Step-by-step drill-down (unit -> shelf/door -> bucket -> box) with type-to-filter, plus "create new bucket/box here" for members. This is a picker, not the full browse view.

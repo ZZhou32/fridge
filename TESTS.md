@@ -73,7 +73,7 @@ These tests describe how the site must behave, written **before any code exists*
 | ID | Given / When | Then |
 |---|---|---|
 | TAG-01 | Member types a new tag while adding an item | Tag created and attached |
-| TAG-02 | Member types `hcr` when `HCR` exists | Suggests/uses the existing tag (case-insensitive), no duplicate |
+| TAG-02 | Search for `hcr` when items are tagged `HCR`; also type `hcr` in the tag box | Search finds the `HCR` items (case-insensitive); the tag box suggests `HCR` first. Only search and suggestions ignore case: tags themselves keep their exact spelling |
 | TAG-03 | Item gets 3 tags | All 3 saved and shown |
 | TAG-04 | Admin renames a tag | All items show the new name |
 | TAG-05 | Admin merges `liver qPCR` into `qPCR liver` | Items with either now have one tag; no item loses a tag; no item has it twice |
